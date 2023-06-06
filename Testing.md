@@ -1,3 +1,7 @@
+![Testing an Engine](https://icat.in/images/facilities/4/big-2.jpg)
+
+This is an image of an [Engine Test Cell](https://icat.in/testlabs/engine-test-lab). Engines are taken out of cars and rigorously tested. This is similar to how code is tested. You have to take code out from the application, put it in a harness, strictly control the inputs and monitor the outputs.
+
 ## Big picture
 
 In automated testing, you either test each single component, or test a system of components. Applied to an application created using the Struts framework, you do either of the following.
