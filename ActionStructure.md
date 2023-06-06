@@ -1,8 +1,14 @@
-The way that Struts uses Actions to receive information from the HTTP request, and how it provides information to the view layer is very different from most MVC frameworks that we see today. As such, we must try to understand its design philosophy and intention. We must understand what its strengths are and design our application so that they are utilised. On the other hand, we must avoid trying to force Struts to use a pattern that may look more similar to common MVC frameworks, but that will undermine its benefits while exposing its weaknesses.
+The way that Struts uses Actions to receive information from the HTTP request, and how it provides information to the view layer, is very different from most MVC frameworks that we see today. As such, we must try to understand its design philosophy and intention. We must understand what its strengths are and design our application so that they are utilised. On the other hand, we must avoid trying to force Struts to use a pattern that may look more similar to common MVC frameworks, but that will undermine its benefits while exposing its weaknesses.
 
 ## Number of methods per Action
 
-Although you can configure Actions to respond to different URLs with different methods, it is important not to take this too far. 
+Although you can configure Actions to respond to different URLs with different methods, it is important not to take this too far. The [official documentation](https://struts.apache.org/core-developers/action-configuration) puts it this way.
+
+> Sometimes, developers like to create more than one entry point to an Action. For example, in the case of a data-access Action, a developer might want separate entry-points for create, retrieve, update, and delete. A different entry point can be specified by the method attribute.
+
+Clearly, a single entry point for each Action is the normal preference. Although it is possible to have multiple entry points per action, we should not treat it like Ruby on Rails or Laravel Controllers where this is the norm with a single entry point being the exception.
+
+The [official documentation](https://struts.apache.org/core-developers/action-configuration) provides many options for calling multiple entry points (methods) on a single Action. However, we should keep in mind that whereas Ruby on Rails or Laravel Controller actions share nothing with other actions on the same Controller, Struts Actions share the whole set of getters and setters. Special care needs to be taken to ensure that there will be no issue with this, even as the application grows in future development. I think it would just be simpler to separate the Action classes and not have to worry about this.
 
 ## What should Actions do?
 
@@ -16,7 +22,7 @@ The role of an Action is a "traffic cop". The action doesn't actually do any rea
 
 A similar concept is the ["Skinny Controller, Fat Model" idea](http://weblog.jamisbuck.org/2006/10/18/skinny-controller-fat-model) that was common on Ruby on Rails. Laravel developers also advocate for this approach, and is popular on web-MVC frameworks.
 
-So in practice, what should an Action look like?
+So in practice, what should an Action do?
 
 1. As a traffic cop, the Action will authorise certain users from accessing content while blocking others. The Action should do authentication and authorisation.
 2. As a traffic cop, the Action will also prevent any incomplete data from entering the system. This is validation.
@@ -25,3 +31,14 @@ So in practice, what should an Action look like?
 
 The Action, acting as a traffic cop, should be very brief when listing the above actions. Try to fit the above in 10-20 lines of code.
 
+## A discussion of Services
+
+It is very common to use what are called "Services" in application code. In the strict sense, [a Service layer](https://martinfowler.com/eaaCatalog/serviceLayer.html) is useful when you have multiple clients for your application and you need to de-duplicate the client interaction logic. However, the reality is that [Services are often over-used](https://martinfowler.com/bliki/AnemicDomainModel.html) with the result that the Domain Models are "little more than bags of getters and setters".
+
+The difference between a Service and a Domain Model is in whether or not they store data. Services are typically designed to not hold data whereas Domain Models do. Services should not have many instance variables, if any, and therefore they serve mostly as a namespace to categorise your functions. Because the essence of objected-oriented programming is the co-location of data and logic, it could be said that overuse of Services may strip you of the benefits of using an object-oriented language. In fact, the desire to not use object-oriented design may indeed be the driver for the use of a Service layer.
+
+>  Indeed often these models come with design rules that say that you are not to put any domain logic in the the domain objects. Instead there are a set of service objects which capture all the domain logic, carrying out all the computation and updating the model objects with the results. These services live on top of the domain model and use the domain model for data.
+
+In reality, the use of a Service layer usually occurs when there is too much code in the Action (Controller), and the developer simply wants to put the code somewhere else. They want to keep their Actions simple, so the code simply has to go somewhere else. Controllers describe a stepwise workflow and are typically written by sequentially calling functions. This is typical procedural programming. Therefore, instead of converting this logic into object-oriented design and pushing the logic into Domain Models, it is mentally less effort to simply extracting the code as is into the Service layer -- the Service layer also being procedural.
+
+I would personally advocate for trying out both the Domain Model approach and the Service approach and comparing the two. I typically choose the Domain Model approach, but different teams may have different ideas.
