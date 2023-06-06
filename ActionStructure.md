@@ -42,3 +42,20 @@ The difference between a Service and a Domain Model is in whether or not they st
 In reality, the use of a Service layer usually occurs when there is too much code in the Action (Controller), and the developer simply wants to put the code somewhere else. They want to keep their Actions simple, so the code simply has to go somewhere else. Controllers describe a stepwise workflow and are typically written by sequentially calling functions. This is typical procedural programming. Therefore, instead of converting this logic into object-oriented design and pushing the logic into Domain Models, it is mentally less effort to simply extracting the code as is into the Service layer -- the Service layer also being procedural.
 
 I would personally advocate for trying out both the Domain Model approach and the Service approach and comparing the two. I typically choose the Domain Model approach, but different teams may have different ideas.
+
+## The benefits of Struts Action structure
+
+In my opinion, the wonderful thing about Struts Actions is that they are basically just plain Java objects. You typically inherit from the `ActionSupport` class, but even this is optional.
+
+The only things that a Struts Action has to implement are
+
+1. Setters to receive HTTP request parameters
+2. A method to execute the action (typically named `execute()`)
+3. Getters to provide dynamic content to the view layer (i.e. JSP files)
+
+Because the Actions are so simple, they are very easy to test. You just put send in some data through the setters, execute the method, and read from the getters. That's all you need for testing and it couldn't be simpler. 
+
+This is not the case with Ruby on Rails and Laravel. In these frameworks, you have to use a specialised test harness (your test classes have to inherit from a special class) that will provide you with complex mocks that you must use to execute your Actions (Controllers). This is because these frameworks couple the Controller with the Request object and other parts of the framework. On the other hand, Struts has intentionally made the Action object de-coupled.
+
+Unfortunately, it is all too easy to introduce dependencies that will couple the Struts Action to the framework. The use of HttpServletRequest, ActionContext, and ServletActionContext related classes inside your Action is enough to do this, and will make the simple approach to testing that I have described very difficult to do. If you need to access more information about the HTTP request, do not access it directly using these classes inside your Action code. Instead, you should use Interceptors to inject that information for you. If you don't want to go through the trouble of doing this, then try to find another way of achieving your objective.
+
