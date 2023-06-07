@@ -28,6 +28,6 @@ The question is, should we try to consolidate these two actions and put the comm
 
 I think this is a very bad idea. The issue is that the intent of the code becomes difficult to understand. When you read the code for an Action, you should immediately understand what it does, and reading the code for the Action is a very important part of that. Therefore, even if the code is duplicated, you should preserve that and you should never hide the method in a super class.
 
-Typically, the Controllers are the centre of an application. When you first encounter new code, you will look at the Controllers to see what it is doing. Therefore, the intention of the code (what it does) should be very clearly expressed. If you need to duplicate a small bit of code to do this, then this should have higher priority than reducing duplication.
+Typically, the Controllers are the centre of an application. When you first encounter new code, you will look at the Controllers to see what it is doing. Therefore, the intention of the code (what it does) should be prominently expressed in there. If you need to duplicate a small bit of code to do this, then this should have higher priority than reducing duplication.
 
 The same can often be said of Views. Trying too hard to reduce duplication in the View can make it difficult to compare the JSP to HTML. Of course you should try to reduce duplication, but always make sure that you can easily understand how the HTML structure that you see in the browser's development tool will correspond to your JSP code.
