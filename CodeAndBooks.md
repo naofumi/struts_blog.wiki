@@ -1,4 +1,8 @@
-It is often said that you should write code for humans and not computers. Computers do not directly read the code that you write, but instead compile it to machine language to run. Therefore if the intention was simply to run applications, we should all be writing in machine language. Instead, we write code in Java, PHP or Ruby, because humans need to read it.
+It is often said that you should write code for humans and not computers. 
+
+Computers do not directly read the code that you write, but instead compile it to machine language. Therefore if the intention was simply to run applications, we should all be writing in machine language for maximum efficiency. Instead, we write code in Java, PHP or Ruby. The only reason we do this is because humans need to understand it.
+
+Coding is therefore about human to human communication.
 
 ## Organise your code like a book
 
