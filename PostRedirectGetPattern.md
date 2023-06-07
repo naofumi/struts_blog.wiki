@@ -6,3 +6,39 @@ Struts has a feature called [Action Chaining](https://struts.apache.org/core-dev
 
 Here, I will describe the Post/Redirect/Get pattern and demonstrate why this makes browser navigation better. I will also mention why this is typically not an issue with AJAX and SPA techniques, but even with these technologies, it is a good idea to understand this. The reason is that [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS) and other common JSON API standards are designed under similar principles.
 
+## Demo Actions
+
+I the struts_blog application, I have prepared a form where Action Chaining is being used instead of Post/Redirect/Get (aka. Redirect After Post).
+
+1. Log in
+2. Go the the list of Posts
+3. Click the "New Post" button
+4. Enter the form and press the **"Submit with Chaining"** button instead of the regular "Submit" button
+
+Compare the behaviour when you click the "Submit with Chaining" as above and that when you click the regular "Submit" button. In particular, note the differences in the URL and what happens when you use the browser reload button.
+
+1. The URL for the regular submit will be like `http://localhost:8080/struts_blog/admin/posts/show.action?id=14`. On the other hand, when you click the "Submit with Chaining" button, will be like `http://localhost:8080/struts_blog/admin/posts/chained_create`. Note that the former URL is identical to when you accessed this item by clicking on the list of Posts (i.e. it is the URL that uniquely shows the contents of that specific Post. On the other hand the "Submit with Chaining" button is not specific to any Post.
+2. When you click the reload button immediately after submitting the request, the behaviours are different. If you click reload after using the "Submit with Chaining" button, you will see a modal dialog with a warning pop up, and if you accept the warning and go ahead, you will create duplicates of the posted content. On the other hand, if you had clicked the regular "Submit" button, you would not have created duplicates.
+
+Clearly, the regular "Submit" button provides a superior navigation experience.
+
+## What are the differences in implementation
+
+1. The regular "Submit" button uses the Post/Redirect/Get pattern. The `actions.admin.posts.CreateAction` Action is configured in the `struts.xml` file to redirect to the `show` action on `SUCCESS`.
+2. On the other hand, the "Submit with Chaining" button implements Action Chaining. The `actions.admin.posts.ChainedCreateAction` Action which is used to process this request is configured in the `struts.xml` file to use Action Chaining.
+
+In the former case, the browser is redirect to a URL that simply displays the content of the Post. This uses the HTTP GET method. Since the most recent item in the browser history is the redirected page, pushing the browser reload button only repeatedly shows this page. Nothing else happens.
+
+In contrast, in the latter case, the browser is not redirected. The content of the Post is shown as a result of submitting the form data. Hence the last item in the browser history is still the form submission request. Therefore pushing the browser reload button will repeatedly submit the form. The modal dialog is warning us of this, but most users will accept the dialog without reading it and as a result, we will get multiple submissions of the same content.
+
+## What happens when we are submitting the Form as AJAX
+
+When we submit forms with AJAX, in general, the URL will not change (there are ways to make the URL change using special code, but the default browser behaviour is to not touch the URL). Therefore nothing will added to the browser history. Since the form request is not in the browser history, pressing the browser relaod button will have no adverse effects.
+
+## Other bad effects due to Action Chaining
+
+We saw in the above example that when we use Action Chaining, the URL will not directly correspond to the content being displayed. You will typically introduce a dissonance between the URL and the content. This will again cause strange behaviour when the user navigates with the forward/back and reload buttons.
+
+## Conclusion
+
+Do not use Action Chaining. Struts does not recommend this. Neither Ruby on Rails nor Laravel have similar features. It is a bad idea.
