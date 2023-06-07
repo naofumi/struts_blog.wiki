@@ -6,7 +6,7 @@ If you open a book and you look at the table of contents, you will see how the c
 
 When you read an Action, it should read like the top-level chapters of a book. It may start with a preface or introduction, then go into the meat of the book, and end with a summary. Everybody expects a book to have the same structure. You will never find a book that has the introduction at the end, or the summary in the middle. There are common expectations of how a book should be structured and organised. If you deviate from this, you are just going to confuse the reader.
 
-Likewise, the chapter names should only be very high-level. The chapter names should never read like a paragraph. Instead, each should be a short phrase at most.
+The code inside an Action should look like a list of the chapters in a book. It should be high-level and it should not be concerned with minute details. It should never be like a paragraph, but like a short phrase at most.
 
 Inside your sections, then you can write your paragraphs. You can write the details of your code. Again however, make sure that your paragraphs are not too long. Also, avoid combining too many topics into a single paragraph. Try to keep each paragraph focused on a single topic.
 
