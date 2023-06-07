@@ -14,3 +14,12 @@ In contrast, with the Procedural approach, the patient is responsible for managi
 
 ## Where is Object Oriented Programming used? Where is Procedural Programming used?
 
+Some people think that Object Oriented Programming is good whereas Procedural Programming is bad. This is not the case. Even in Object Oriented Programming, you will write a lot of Procedural code. There are places where Procedural code makes a lot of sense and introducing an Object model does not. This is often implicit　in the design of the system and so I will describe the perspective that has helped me.
+
+Without going into detail, it is most common to model your Domain using Object Oriented Programming. You might have Person, Company, Employee and Department objects, each with their own set of data and methods.
+
+Views tend to be very different in web programming. When you create an HTML table, you do not create an instance of an `HTMLTable` which contains the data to display. Instead you procedurally loop over the data that you have, and create HTML for each row. This is how you typically do it in Ruby on Rails, Laravel and JSP, and in my opinion, reflects the fact that HTML is basically a flat text file. This is different however in iOS or Mac native application development. In these platforms you do have a Table object which you associate with something like a Data provider. Just keep in mind that in web programming, Views are typically written using Procedural Programming, but there are other ways to do it as well. Also keep in mind that the data that is fed into the View often comes from the Object Oriented Model layer.
+
+Controllers sit in the middle. The way I see it, Controllers are inherently Procedural themselves, and send Object Oriented messages to Models. They tell the system to receive data and they send that data off to the Domain Model. Based on what they receive, they tell the system to respond in a certain way.
+
+So in a nutshell, my interpretation is that the Model should be Object Oriented, but the View and Controller should be Procedural. 
