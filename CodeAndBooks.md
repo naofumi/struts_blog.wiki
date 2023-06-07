@@ -8,6 +8,6 @@ When you read an Action, it should read like the top-level chapters of a book. I
 
 The code inside an Action should look like a list of the chapters in a book. It should be high-level and it should not be concerned with minute details. It should never be like a paragraph, but like a short phrase at most.
 
-Inside your sections, then you can write your paragraphs. You can write the details of your code. Again however, make sure that your paragraphs are not too long. Also, avoid combining too many topics into a single paragraph. Try to keep each paragraph focused on a single topic.
+Inside your Domain Models, then you can write your paragraphs (methods). You can write the details of your code. Again however, make sure that your paragraphs (methods) are not too long. Also, avoid combining too many topics into a single paragraph (method). Try to keep each paragraph (method) focused on a single topic.
 
 Your code is meant for humans to read. Therefore, you must put in as much care as you would if you were writing a book. You must consider how easy it is for the reader to grasp the information. Yes, the most important thing is that the code works. However, the readability of your code is almost just as important, because this is necessary to ensure that your code will continue to work in the long-term, even after many revisions and feature additions.
