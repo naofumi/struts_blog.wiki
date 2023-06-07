@@ -3,6 +3,7 @@ Welcome to the struts_blog wiki!
 This is where I will just write random thoughts I had while working on this application
 
 1. [Testing](Testing)
+1. [Testing Databases](TestingDatabases)
 2. [Action Structure](ActionStructure)
 3. [Object Oriented Programming](ObjectOrientedProgramming)
 4. [Don't Repeat Yourself (DRY)](DontRepeatYourself)
