@@ -1,3 +1,0 @@
-Domain models are where we model out the business domain. That is, we identify the actors and items present in the business task that we want to create the application for, and model these as object-oriented objects. This is the most common approach to designing applications. Often these models will be persisted using a SQL database, and so in many cases, these models will simply map to database tables.
-
-In object oriented design
