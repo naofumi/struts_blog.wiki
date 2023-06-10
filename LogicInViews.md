@@ -13,7 +13,7 @@ Based on these two reasons, I can discuss when writing logic in the views is acc
 
 React is actually designed to solve the problem of reusable view code. There are many ways to reuse code in React and so it is OK to write logic in your React views. However, you will not be able to share that code with the Java since it will be written in JavaScript.
 
-So my recommendation is that if you are using something like React, then you can write view logic in your views. However, if you need to have similar logic in the backend, consider putting that there. Synchronising the logic between your React Frontend and your Java Backend may become complicated.
+So my recommendation is that if you are using something like React, then you can write view logic in your views. However, if you need to have similar logic in the backend, consider putting that there. The presence of a lot of logic typically indicates that there is a lot of data too. Synchronising the data between your React Frontend and your Java Backend is frequently the cause of headaches.
 
 Note that React is also easy to test so it's OK to write complex logic.
 
