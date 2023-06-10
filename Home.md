@@ -11,4 +11,3 @@ This is where I will just write random thoughts I had while working on this appl
 5. [Code and Books](CodeAndBooks)
 6. [Casting vs Interfaces](CastingVsInterfaces)
 7. [Logic in Views](LogicInViews)
-8. [Domain Models](DomainModels)
