@@ -47,7 +47,7 @@ The problem is that the compiler cannot confirm that the `setId()` method will e
 Non-exhaustive list of solutions
 1. Tell the compiler that the `object` argument implements `setId()`
    1. We could create a superclass for `Post`, `User` and `Mail` and implement `setId()` in that superclass. The `createAndReturnSaved()` argument will by typed to this superclass.
-   2. Restrict the class generics to `Post`, `User` and `Mail` by using a Type intersection like `T <Post & User & Mail>` instead of a simple `T`.
+   2. Restrict the class generics to `Post`, `User` and `Mail` by using a Type intersection like `T <Post & User & Mail>` instead of a simple `T`. --> Actually this doesn't work because `Post`, `User` and `Mail` are all classes and hence the compiler will be confused as to which method implementations to use. It apparently will work if only one is a class and the others are interfaces, because then there will only be one method implementation for the compiler to consider.
    3. Create an Interface that ensures that `setId()` is implemented, and implement it on the `Post`, `User` and `Mail` models. The class generics should be restricted to this Interface.
 2. Tell the runtime to check whether `object` belongs to a class that implements `setId()`
    1. Check the type of the argument at runtime and cast it to either `Post`, `User` or `Mail` based on what it is.
