@@ -12,3 +12,4 @@ This is where I will just write random thoughts I had while working on this appl
 6. [Casting vs Interfaces](CastingVsInterfaces)
 7. [Logic in Views](LogicInViews)
 8. [Complex Sessions](ComplexSessions)
+9. [How to Guard Against XSS](HowToGuardAgainstXSS)
