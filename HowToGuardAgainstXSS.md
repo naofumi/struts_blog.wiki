@@ -10,4 +10,4 @@ Here I want to discuss what each guard actually does, so that we can apply XSS p
 
 The seed data set in `struts_blog.daos.PostDao#seedFreshData()` creates a Post that has a Javascript <script> tag embedded. If XSS protection is insufficient, displaying a page with this content will display a modal dialog. If XSS protection is available, the modal dialog will not display.
 
-Go to the list of Posts and show the details of the first item. This will show you the effect of XSS protection.
+Go to the list of Posts and show the details of the first item. I have provided buttons to switch between various HTML escaping/sanitisation methods so that you can see the effects of each.
