@@ -1,6 +1,28 @@
 ## Summary
 
-Struts provides various features for CRUD (Create, Read, Update, Delete). There is no single best practice that is promoted and instead there are many techniques that can be adopted.
+In most web applications, you will be doing a lot of simple CRUD (Create, Read, Update, Delete). This is particularly true if you are working on a admin screen. Additionally, if you are employing a RESTful design, each interaction will be modelled as a GET, POST, PUT, PATCH, DELETE of a resource and so you are effectively doing CRUD for every single action.
+
+Therefore, it is very important to have a very good grasp of how to do CRUD in your framework of choice, and how you can modify this to suit the variety of needs that you will need to implement.
+
+Although CRUD is basic, it is far from simple. CRUD involves a lot of tasks.
+
+1. Receiving information from the HTTP parameters.
+2. You must also manage HTTP quirks like how checkboxes are handled.
+2. Casting the HTTP parameters (all strings) to the correct types if necessary.
+3. Validating the values, generating error messages and showing the appropriate error page together with error messages.
+3. Rejecting unwanted HTTP parameters. This is often called mass-assignment protection.
+4. If allowing partial updates, merging the values from the HTTP parameters with those in the database.
+5. Redirecting after a create or update.
+6. Showing a flash message after a successful create, update or deletion.
+7. Transferring the values from the controller (action) to the view template for display. If you are sending a JSON response, you have to consider how to create JSON in the required format.
+
+If you have a good idea of CRUD, and have a good template from which to work from, you will be able to churn out various pages very quickly. Since you will be repeating a well-trodden path with minimal and intentional variations to accommodate a variety of requirements, your code will be similar for all your actions, making it very easy to read and understand, and also relatively bug-free since you are writing code that you have used many times before.
+
+I therefore encourage you to study CRUD very carefully and fully understand what you are doing. Various frameworks have different ways of doing things, so never assume that the way to do CRUD in one framework can easily be translated to another (in my experience, this is not the case).
+
+## CRUD in Struts
+
+Struts provides various features for CRUD. There is no single best practice that is promoted and instead there are many techniques that can be adopted.
 
 For example, with Create and Update
 1. You can directly receive the HTTP parameters in the setters defined in the Action, and use this to update your models.
