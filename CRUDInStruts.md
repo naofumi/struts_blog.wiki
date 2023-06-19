@@ -13,7 +13,7 @@ As a result, I have struggled to understand what is the best practice for CRUD. 
 
 ## Creating and Updating in Struts
 
-When setting values on the User object with Struts, we can use OGNL.
+When setting values on the User object with Struts, we use OGNL. In fact, [HTTP parameter keys are evaluated as OGNL](https://struts.apache.org/core-developers/parameters-interceptor) and call methods on the Action.
 
 When we use HTTP parameter keys like `user.email`, Struts sends `getUser()` to the Action (and creates a new instance if this returns null), and then sends `setEmail()` to that instance with the HTTP parameter value as the argument.
 
@@ -21,17 +21,12 @@ This is nice, but often you need to be more restrictive. In many cases, you will
 
 We also need to note that the HTTP parameters can be easily forged by malicious users. Anybody can send any HTTP parameter key that they wish, not only the ones that we provide in the HTTP form input fields. A malicious user could abuse OGNL and set a field that we intended to hide. For example, a User may have a `adminRole` attribute that should only be set by administrators. However, OGNL can set this value without restriction.
 
-In UserAction.java, I only want to update the email if the password (and passwordConfirm) field is blank. I need to control when the `password` field is updated.
+Some examples
 
-Here, I am separating the OGNL updated User object from the one that will actually be stored in the database. I am using the OGNL update User object as a Form object that simply temporarily stores the values from the HTTP request. This Form object will not be stored in the database. Instead, we retrieve the existing User from the database and selectively update fields on this instance based on the values in the Form object.
+1. Suppose that we have a `User` object that has a `isAdmin` field that specifies whether that User has admin permissions or not. This field can only be set by other admins, and cannot be set by ordinary users. We need to restrict the ability to update this value based on the permissions of the current user. This cannot be enforced by OGNL.
+2. Suppose that we can edit the `User` object. We use a page where we can enter the `email`, `password` and `passwordConfirm` values to edit the user. If we leave the `password` and `passwordConfirm` fields empty, submitting the form will only update the `email` but on the `password`. However, OGNL will update the fields on the backing object indiscriminantly.
 
-For any Actions that save values to the database, I think this is how we should do it. We should not let OGNL directly set values that may be saved to the database. Instead, we should insist that each field is set deliberately. The instance that OGNL generates should merely be a temporary Form object that stores the HTTP parameter values, and should never be directly saved to the database.
-
-1. HTTP parameter values will be set into the Form object (generation of the Form object and setting values will be done by OGNL)
-2. The `execute()` action will load the previous instance from the database and selectively update it with values from the Form object. The fields to be updated should be purposefully selected with whitelisting.
-3. The updated previous instance should be saved to the database.
-
-### Example Create
+## Example Create
 
 ```java
 public class CreateAction {
@@ -39,9 +34,10 @@ public class CreateAction {
 
     // The `user` object is where HTTP parameter key-values (`user.id`, `user.email`, `user.password`, `user.passwordConfirm`) 
     // are captured. It is not what is directly saved to the database and it is intended to be just a direct representation of
-    // the HTTP parameters after type conversions. It is convenient to use a new instance of the Domain model for this since
+    // the HTTP parameters after type conversions. It is convenient to use a new instance of the same Domain model (`User`) for this since
     // it is easy to map when transferring information, but if the Domain model is more complex, then it makes sense to have
     // a dedicated model for this.
+    //
     // Below, I refer to this model as a `form`.
     private User user;
 
@@ -74,7 +70,7 @@ public class CreateAction {
 }
 ```
 
-### Example Update
+## Example Update
 
 ```java
 public class UpdateAction {
@@ -85,6 +81,7 @@ public class UpdateAction {
     // the HTTP parameters after type conversions. It is convenient to use a new instance of the Domain model for this since
     // it is easy to map when transferring information, but if the Domain model is more complex, then it makes sense to have
     // a dedicated model for this.
+    //
     // Below, I refer to this model as a `form`.
     private User user;
 
@@ -101,6 +98,9 @@ public class UpdateAction {
 
     private void updateUserFromForm(User exisitingUser) {
         exisitingUser.setEmail(user.getEmail());
+         
+        // Here we control when the password gets set (when it is not blank).
+        // This control is not possible with OGNL
         if (!user.getPassword().isBlank()) {
             exisitingUser.setPassword(user.getPassword());
         }
