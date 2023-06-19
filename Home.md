@@ -13,3 +13,4 @@ This is where I will just write random thoughts I had while working on this appl
 7. [Logic in Views](LogicInViews)
 8. [Complex Sessions](ComplexSessions)
 9. [How to Guard Against XSS](HowToGuardAgainstXSS)
+10. [CRUD in Struts](CRUDInStruts)
