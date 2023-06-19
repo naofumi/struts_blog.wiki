@@ -31,7 +31,50 @@ For any Actions that save values to the database, I think this is how we should 
 2. The `execute()` action will load the previous instance from the database and selectively update it with values from the Form object. The fields to be updated should be purposefully selected with whitelisting.
 3. The updated previous instance should be saved to the database.
 
-### Example
+### Example Create
+
+```java
+public class CreateAction {
+    UserDao userDao = new UserDao();
+
+    // The `user` object is where HTTP parameter key-values (`user.id`, `user.email`, `user.password`, `user.passwordConfirm`) 
+    // are captured. It is not what is directly saved to the database and it is intended to be just a direct representation of
+    // the HTTP parameters after type conversions. It is convenient to use a new instance of the Domain model for this since
+    // it is easy to map when transferring information, but if the Domain model is more complex, then it makes sense to have
+    // a dedicated model for this.
+    // Below, I refer to this model as a `form`.
+    private User user;
+
+    public String execute() {
+        User newUser = createUserFromForm();
+        this.user = userDao.createAndReturnSaved(newUser);
+
+        return SUCCESS;
+    }
+
+    private User createUserFromForm() {
+        User newUser = new User();
+        newUser.setEmail(user.getEmail());
+        newUser.setPassword(user.getPassword());
+        return newUser;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    @Override
+    public String getTitle() {
+        return "Create User";
+    }
+}
+```
+
+### Example Update
 
 ```java
 public class UpdateAction {
