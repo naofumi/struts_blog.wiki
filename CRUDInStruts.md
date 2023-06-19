@@ -11,6 +11,126 @@ You can also use the Prepare Interceptor and the Params Interceptor to tailor ho
 
 As a result, I have struggled to understand what is the best practice for CRUD. Here I would like to discuss the various approaches, and show what I feel is the cleanest and simplest approach that also satisfies security concerns.
 
+## Pros and cons
+
+### Directly specifying the values to expose to the view by directly setting getters and setters in the Action
+
+1. This can get tedious and messy if you have a lot of fields.
+2. It is safe when creating and updating since OGNL cannot set any unintended fields.
+
+Show
+```java
+public class ShowAction extends ActiveSupport {
+    private UserDao userDao = new UserDao();
+
+    public String execute() {
+         this.user = userDao.find(id);
+         return SUCCESS
+    }
+
+    public String getName() {
+        return user.name;
+    }
+
+    public String getEmail() {
+        return user.email;
+    }
+}
+```
+
+
+Create
+```java
+public class CreateAction extends ActiveSupport {
+    private UserDao userDao = new UserDao();
+    private String name;
+    private String email;
+
+    public String execute() {
+         User user = new User();
+         user.setName(name);
+         user.setEmail(email);
+         userDao.create(user);
+         return SUCCESS
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String setName(String name) {
+        this.name = name;
+    }
+
+    public String setEmail(String email) {
+        this.email = email;
+    }
+
+}
+```
+
+### Exposing a backing model and allowing the view to access fields via OGNL
+
+1. This allows for simpler code.
+2. The HTTP parameter keys are evaluated as OGNL and can access any field in the `User` object.
+   A malicious user can easily change values that the developer did not intend to expose.
+
+Show
+```java
+public class ShowAction extends ActiveSupport {
+    private UserDao userDao = new UserDao();
+    private User user;
+
+    public String execute() {
+         this.user = userDao.find(id);
+         return SUCCESS
+    }
+
+    public User getUser() {
+         return user;
+    }
+}
+```
+
+
+Create
+```java
+public class CreateAction extends ActiveSupport {
+    private UserDao userDao = new UserDao();
+    private User user;
+
+    public String execute() {
+         userDao.create(user);
+         return SUCCESS
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+}
+```
+
+### Exposing a backing model via OGNL but using a separate model for saving to the database
+
+1. This is shown below, and is intended to be a hybrid between the two approaches.
+2. For GET actions where we just display data, we simply expose the backing model. The view will be
+   able to access any data on the backing model via OGNL.
+3. For POST actions where we allow updating of data, we allow the data to be set to the OGNL model
+   via OGNL. However, the data has to be transferred intentionally to a separate model before
+   saving to the database. Each value will be transferred without OGNL, thereby effectively whitelisting
+   the values to be saved.
+4. The backing model can be the same class as the Domain model to be persisted. However, we can use a different one
+   if the Domain model is complex and we want to minimise direct exposure.
+
+
 ## Creating and Updating in Struts
 
 When setting values on the User object with Struts, we use OGNL. In fact, [HTTP parameter keys are evaluated as OGNL](https://struts.apache.org/core-developers/parameters-interceptor) and call methods on the Action.
