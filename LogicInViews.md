@@ -11,11 +11,15 @@ Based on these two reasons, I can discuss when writing logic in the views is acc
 
 ## If you are using a JavaScript library like React
 
-React is actually designed to solve the problem of reusable view code. There are many ways to reuse code in React and so it is OK to write logic in your React views. However, you will not be able to share that code with the Java since it will be written in JavaScript.
+React is actually designed to solve the problem of reusable view code. There are many ways to reuse code in React and so it is OK to write logic in your React views. So my recommendation is that if you are using something like React, then it is OK to write view logic in your views. 
 
-So my recommendation is that if you are using something like React, then you can write view logic in your views. However, if you need to have similar logic in the backend, consider putting that there. The presence of a lot of logic typically indicates that there is a lot of data too. Synchronising the data between your React Frontend and your Java Backend is frequently the cause of headaches.
+However, if you need to have similar logic in the backend, consider moving it there. Instead of maintaining the same logic written in JavaScript for the frontend and Java for the backend, see if you can consolidate it in the backend. Aim to make it so that when the logic needs to change, you only have to change one place. 
 
-Note that React is also easy to test so it's OK to write complex logic.
+The presence of a lot of logic typically indicates that there is a lot of data. In this case, the problem is not only about synchronising code, but also the data. Data is dynamic in nature so synchronising this is much more of a headache than code. If you don't need the data _per se_, but only need a simple derived conclusion, then it will typically be easier to keep both the data and the logic in the backend only.
+
+The frontend will always be more ephemeral than the backend. Unless there is a strong reason (like you actively want to keep stuff out of the backend), the backend is the place to keep logic and data if you need to keep it in one place.
+
+So my recommendation is, although React does allow you to put more logic in the frontend, it is still prudent to keep as much in the backend as possible. Use logic in the frontend to the extent that it is essential to create a great user experience. If it doesn't really help you with that, then move the logic (and data) to the backend.
 
 ## If the logic is simple
 
