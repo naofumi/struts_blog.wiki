@@ -42,6 +42,7 @@ public class UpdateAction {
     // the HTTP parameters after type conversions. It is convenient to use a new instance of the Domain model for this since
     // it is easy to map when transferring information, but if the Domain model is more complex, then it makes sense to have
     // a dedicated model for this.
+    // Below, I refer to this model as a `form`.
     private User user;
 
     public String execute() {
