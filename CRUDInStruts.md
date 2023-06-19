@@ -182,11 +182,6 @@ public class CreateAction {
     public void setUser(User user) {
         this.user = user;
     }
-
-    @Override
-    public String getTitle() {
-        return "Create User";
-    }
 }
 ```
 
