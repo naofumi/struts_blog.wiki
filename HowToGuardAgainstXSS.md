@@ -66,7 +66,7 @@ Because there are many ways that a malicious user could inject dangerous JavaScr
 1. They use a whitelist approach -- That is, only the tags (and HTML attributes) that are explicitly allowed, can pass through. This is in contrast to a blacklist approach where only the dangerous tags are disabled. Blacklisting is risky because there may be some ways to inject JavaScript that the HTML sanitiser author did not consider, and these would be inadvertently allowed.
 2. They use a structural HTML parser -- Instead of rejecting the bad tags using something like a regular expression, good HTML sanitisers parse and analyse the HTML in the same way that a browser would. Regular expressions cannot fully understand the HTML and will tend to be leaky.
 
-Since applying an HTML sanitiser is so much more work than simply escaping HTML, you will use an HTML sanitiser only for the content that should allow formatting. This will be inserted directly into the HTML without escaping.
+Since applying an HTML sanitiser is so much more work than simply escaping HTML from a computational perspective, you will use an HTML sanitiser only for the content that should allow formatting. This will be inserted directly into the HTML without escaping.
 
 ### HTML escaping before the content gets to the view
 
