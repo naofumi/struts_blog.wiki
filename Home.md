@@ -4,6 +4,7 @@ This is where I will just write random thoughts I had while working on this appl
 
 1. [Testing](Testing)
 1. [Testing Databases](TestingDatabases)
+1. [struts2-junit-plugin](Struts2JUnitPlugin)
 2. [Action Structure](ActionStructure)
 3. [The Post/Redirect/Get Pattern in Struts](PostRedirectGetPattern)
 3. [Object Oriented Programming](ObjectOrientedProgramming)
