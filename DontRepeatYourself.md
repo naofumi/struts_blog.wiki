@@ -2,7 +2,9 @@ The presence of duplicate code is a code smell, and you typically want to avoid 
 
 ## The problem
 
-Reducing duplicate code is a worthy goal. However, depending on how it is done, it can have negative effects. In particular, it can make your code more difficult to understand. You should consider when, how and at what level it is appropriate to eliminate duplicate code.
+Reducing duplicate code is a worthy goal. It allows you to keep the same logic in the same place. As a result, when you need to change the logic, you only have to change your code in one place. This makes it significantly easier to change and maintain your code.
+
+However, depending on how it is done, it can have negative effects. In particular, it can make your code more difficult to understand. You should consider when, how and at what level it is appropriate to eliminate duplicate code.
 
 ### Example
 
@@ -75,4 +77,4 @@ The same can often be said of Views. Trying too hard to reduce duplication in th
 
 DRY (Don't Repeat Yourself) is an important goal. However, it should not be dogma. There are places where it makes a ton of sense, and places where we should intentionally be repetitive.
 
-Code is at its heart, communication between human beings. As such, there are no absolute rules. Understanding the context, being aware of what  information you wish to convey to the reader is the most important.
+Code is at its heart, communication between human beings. As such, there are no absolute rules. All that you have are a variety of techniques that you can use to do this more efficiently. Understanding the context, being aware of what information you wish to convey to the reader is the most important thing. All other patterns and rules are merely tools that you use to achieve better transfer of information. DRY is no different. If and when it actually detracts you from this, don't use it.
