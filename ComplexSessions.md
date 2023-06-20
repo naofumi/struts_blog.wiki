@@ -22,3 +22,4 @@ More importantly, storing the data in two locations is not only confusing for th
 
 If the requirements state that you need to store the data in multiple locations, one local and one on the server, one temporary and one persisted, ask yourself whether the customer can make sense of this? In most cases they can't. By rethinking the UI and applying "single source or truth", you will generally also make the UI much more pleasant to use.
 
+This is the reason that I discourage storing complex data in the session. Instead, you should strive to minimise the data and keep it simple. The more data you have, the more trouble it will be to keep it synchronised. Just store the bare minimum that will enable the user experience that you are aiming for, no more.
