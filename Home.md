@@ -15,4 +15,5 @@ This is where I will just write random thoughts I had while working on this appl
 8. [Complex Sessions](ComplexSessions)
 9. [How to Guard Against XSS](HowToGuardAgainstXSS)
 10. [CRUD in Struts](CRUDInStruts)
+10. [REST (Representational State Transfer)](REST)
 11. [Sending malicious requests with cURL](SendingMaliciousRequestsWithCurl)
