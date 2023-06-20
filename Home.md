@@ -6,6 +6,7 @@ This is where I will just write random thoughts I had while working on this appl
 1. [Testing Databases](TestingDatabases)
 1. [struts2-junit-plugin](Struts2JUnitPlugin)
 2. [Action Structure](ActionStructure)
+2. [Services vs Service Layers](ServicesVsServiceLayers)
 3. [The Post/Redirect/Get Pattern in Struts](PostRedirectGetPattern)
 3. [Object Oriented Programming](ObjectOrientedProgramming)
 4. [Don't Repeat Yourself (DRY)](DontRepeatYourself)
