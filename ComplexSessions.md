@@ -23,3 +23,11 @@ More importantly, storing the data in two locations is not only confusing for th
 If the requirements state that you need to store the data in multiple locations, one local and one on the server, one temporary and one persisted, ask yourself whether the customer can make sense of this? In most cases they can't. By rethinking the UI and applying "single source or truth", you will generally also make the UI much more pleasant to use.
 
 This is the reason that I discourage storing complex data in the session. Instead, you should strive to minimise the data and keep it simple. The more data you have, the more trouble it will be to keep it synchronised. Just store the bare minimum that will enable the user experience that you are aiming for, no more.
+
+## Too much flexibility
+
+Sessions in Java allow you to store objects as is. Unlike relational databases, you are not expected to draw ERDs and contemplate how the data should be stored and normalised. You just store the data. This general lack of discipline when storing data in the session will lead to a lot of headaches down the road.
+
+If you are storing data into a long lived database, developers will tend to feel some responsibility towards making the data well structured. However, when it comes to sessions, the quick and dirty path will often be chosen.
+
+To prevent this from happening, just try to be cautious when sessions are being overused. It's rarely a good idea.
