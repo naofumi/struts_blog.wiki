@@ -10,6 +10,16 @@ In the current application, I use the third definition of Services. I have an `A
 
 The one thing that all definition of Services have in common is that they are stateless -- they do not have instance variables and therefore the methods in the Services return the exact same results given the same arguments. The return values from these methods are determined solely by the passed-in arguments. This makes them easy to handle. It also makes them non-object oriented so if you find yourself relying too much on Services, you should start to take a closer look at your design -- are your really modelling your Domain effectively using object-oriented programming?
 
-So in summary, the Services in the application are not the "Service Layer" variety. They are basically a collection of closely related functions that are stateless. 
+## Services with the same name as the Action
 
-A much less exciting way of calling them would be "helper methods" or "global functions"
+In applications that are designed with a Service Layer in mind, I often come across cases where the Service names are almost identical to the Action. For example, if I was working on an action that updated a Post, that would generally be called a `PostUpdateAction`. What I sometimes see, to my utter dismay, is code that creates an instance of a `PostUpdateService` and calls a method on that.
+
+I would understand if the `PostUpdateAction` was calling a `PostDao#update()` method. Because DAOs are predominantly involved with the persistence layer, you would know that the `PostDao` was being summoned to help with data persistence. Not so with a class named `PostUpdateService`. In this case, you would have no idea of what this service is supposed to do. This name does not help you at all to understand the code. Furthermore, these services have a habit of doing a lot of different things, which means that they will often take a large number of parameters, or in the extreme case, the entirety of the state of the Action object! The only thing that these services do is to hide the code from the reader. Even with your IDE's code jump, these services just make the code harder to read.
+
+## Service Layers discourage code reuse
+
+In my opinion, Service Layers tend to discourage code reuse.
+
+Service Layers are typically managed more independently compared to Domain models. Whereas a `PostDao` or `Post` model will be handled by all the developers who work with Post related tasks, services like `PostUpdateService`, `PostCreateService`, `PostSearchService` could be assigned to different people and worked on independently. Unless these people communicate frequently, it is very likely that they will end up duplicating code that performs the same tasks. They may be unaware of opportunities to consolidate code since they will be less familiar with the code on other Services, and even if they were aware, they may be hesitant to change other people's code.
+
+On the other hand, if you keep code in the Domain models, developers will be forced to work on the same model. Developers will be more exposed to the code written by others. They will notice duplicate code more, and they will be more likely to fix it. You will end up with DRYer code and also a development team that better understands the whole code base.
