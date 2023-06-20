@@ -10,6 +10,8 @@ Clearly, a single entry point for each Action is the normal preference. Although
 
 The [official documentation](https://struts.apache.org/core-developers/action-configuration) provides many options for calling multiple entry points (methods) on a single Action. However, we should keep in mind that whereas Ruby on Rails or Laravel Controller actions share nothing with other actions on the same Controller, Struts Actions share the whole set of getters and setters. Special care needs to be taken to ensure that there will be no issue with this, even as the application grows in future development. I think it would just be simpler to separate the Action classes and not have to worry about this.
 
+In conclusion, **do not write Struts Actions like you would write Ruby on Rails/Laravel/Java Spring controllers**. Do not make heavy use of multiple entry point Actions. This is not how Struts was designed, and you will likely inflict yourself a lot of pain if you go this route.
+
 ## What should Actions do?
 
 From the official documentation... [Struts MVC in a Nutshell](https://struts.apache.org/core-developers/nutshell)
