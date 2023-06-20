@@ -10,4 +10,6 @@ In the current application, I use the third definition of Services. I have an `A
 
 The one thing that all definition of Services have in common is that they are stateless -- they do not have instance variables and therefore the methods in the Services return the exact same results given the same arguments. The return values from these methods are determined solely by the passed-in arguments. This makes them easy to handle. It also makes them non-object oriented.
 
-So in summary, the Services in the application are not the "Service Layer" variety. They are basically a collection of closely related functions that are stateless. You could call them "helper methods" or "global functions"
+So in summary, the Services in the application are not the "Service Layer" variety. They are basically a collection of closely related functions that are stateless. 
+
+A much less sexy way of calling them would be "helper methods" or "global functions"
