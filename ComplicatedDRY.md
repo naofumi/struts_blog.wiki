@@ -8,7 +8,7 @@ In reality, it is not that simple. There are many cases where removing duplicati
 
 Let's say you have the following two methods for shopping on Monday and Friday. They differ in what you are going to buy, but are exactly the same in regards to how you get there and what to do after you return home.
 
-The question is, how do you DRY up your code.
+The question is, how do you DRY up your code?
 
 ```java
 public void goShoppingMonday() {
