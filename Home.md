@@ -16,6 +16,7 @@ This is where I will just write random thoughts I had while working on this appl
 7. [Logic in Views](LogicInViews)
 8. [Complex Sessions](ComplexSessions)
 9. [How to Guard Against XSS](HowToGuardAgainstXSS)
+9. [CSRF Cross-Site Request Forgery Protection](CSRFProtection)
 10. [CRUD in Struts](CRUDInStruts)
 10. [REST (Representational State Transfer)](REST)
 11. [Sending malicious requests with cURL](SendingMaliciousRequestsWithCurl)
