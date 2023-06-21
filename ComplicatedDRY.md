@@ -1,0 +1,142 @@
+## Summary
+
+DRY (Don't Repeat Yourself) is very simple in principle. If you see duplicated code, you are supposed to consolidate it and put that code in a single place. You can use functions and object-oriented programming techniques to help you achieve this.
+
+In reality, it is not that simple. There are many cases where removing duplication requires techniques that you may not be familiar with.
+
+## Example
+
+Let's say you have the following two methods for shopping on Monday and Friday. They differ in what you are going to buy, but are exactly the same in regards to how you get there and what to do after you return home.
+
+The question is, how do you DRY up your code.
+
+```java
+public void goShoppingMonday() {
+    pickUpYourShoppingBag();
+    driveToTheSupermarket();
+    buyFruits();
+    buyFish();
+    buyIceCream();
+    driveHome();
+    putStuffIntoTheFridge();
+}
+
+public void goShoppingFriday() {
+    pickUpYourShoppingBag();
+    driveToTheSupermarket();
+    buyFruits();
+    buyMeat();
+    buyCake();
+    driveHome();
+    putStuffIntoTheFridge();
+}
+```
+
+### Multiple Extract Methods
+
+One way to DRY your code is to do multiple Extract Method refactorings. Then your code may look like this.
+
+This is certainly an improvement, but we have to remember to always first call `goToTheSupermarket()` and then after shopping call `returnFromTheSupermarket()`. It would be nicer if we could always keep these two methods together.
+
+```java
+public void goShoppingMonday() {
+    goToTheSupermarket();
+    buyFruits();
+    buyFish();
+    buyIceCream();
+    returnFromTheSupermarket();
+}
+
+public void goShoppingFriday() {
+    goToTheSupermarket();
+    buyFruits();
+    buyMeat();
+    buyCake();
+    returnFromTheSupermarket();
+}
+
+private void goToTheSupermarket() {
+    pickUpYourShoppingBag();
+    driveToTheSupermarket();
+}
+
+private void returnFromTheSupermarket() {
+    driveHome();
+    putStuffIntoTheFridge();
+}
+```
+
+### Form Template Method refactoring
+
+One way of `goToTheSupermarket()` and `returnFromTheSupermarket()` together is to use the Form Template Method refactoring. Then the code may look like this. Note that we are using inheritance and polymorphism, so we need to create a set of classes for this so the code actually becomes larger and more complicated. This approach would be fine if we were doing a lot of other tasks and we needed the classes anyway. However it is clearly an overkill for a simple DRY refactoring.
+
+```java
+class Monday {
+    protected void buyItems() {
+        buyFruits();
+        buyFish();
+        buyIceCream();
+    }
+}
+
+class Friday {
+    protected void buyItems() {
+        buyFruits();
+        buyMeat();
+        buyCake();
+    }
+}
+
+class ShoppingDay() {
+    public void goShopping() {
+        pickUpYourShoppingBag();
+        driveToTheSupermarket();
+        buyItems();
+        driveHome();
+        putStuffIntoTheFridge();
+    }
+
+    abstract protected void buyItems();
+}
+```
+
+### Using Java Lambdas
+
+Functional programming provides a more lightweight solution. Normally, you would send in data and objects as arguments to functions. Functional programming tools like Lambdas (also called anonymous functions) allow you to additionally send in functions. In other words, they let you slot in just the code that you want to change.
+
+This is an extremely powerful technique but was not commonly used up until the 2010s. This idea was simply not part of object-oriented programming and was not available in Java nor PHP until about 10 years ago. That's why it is still underused in these languages today. Interesting, JavaScript uses Lamdas very heavily, so it's a good idea to practice using this.
+
+```java
+public void goShoppingMonday() {
+    goToAndReturnFromTheSupermarket(() -> {
+        buyFruits();
+        buyFish();
+        buyIceCream();
+    });
+}
+
+public void goShoppingFriday() {
+    goToAndReturnFromTheSupermarket(() -> {
+        buyFruits();
+        buyMeat();
+        buyCake();
+    });
+}
+
+
+interface BuyingFunction {
+    void run();
+}
+
+public void goToAndReturnFromTheSupermarket(BuyingFunction buyingFunction) {
+    pickUpYourShoppingBag();
+    driveToTheSupermarket();
+    buyingFunction.run();
+    driveHome();
+    putStuffIntoTheFridge();
+}
+```
+
+## Conclusion
+
+I showed a very common example where DRYing up your code is harder than it initially sounds. Knowing techniques like Lambdas greatly increases your ability to do this. Although usage may be relatively uncommon, if they are supported, I think it is a good idea to try them out and get used to them.
