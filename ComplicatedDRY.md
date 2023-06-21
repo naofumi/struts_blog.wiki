@@ -181,3 +181,11 @@ goShoppingFriday();
 ## Conclusion
 
 I showed a very common example where DRYing up your code is harder than it initially sounds. Knowing techniques like Lambdas greatly increases your ability to do this. Although usage may be relatively uncommon, if they are supported, I think it is a good idea to try them out and get used to them.
+
+Writing clean code is obviously desirable. It makes it much easier to understand and harder for bugs to lurk in the darkness. It makes it easier to modify in order to adapt to new requirements.
+
+On the other hand, writing clean code is often viewed as a luxury -- something that we will strive to do, but is often neglected in the interest of time. Many developers view clean code as a tradeoff. You either write messy code quickly, or you write clean code slowly. The reality is not that simple.
+
+A lot of the techniques for writing clean code have to be practiced and developed. There are new methodologies that need to be learned. And once you learn these, you will experience that you can actually move faster by writing clean code.
+
+What I have shown above is just one example of where knowing the techniques can make a big difference. 
