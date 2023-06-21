@@ -50,3 +50,5 @@ public String execute() throws UnauthenticatedException {
 ## Passing functions as arguments to methods
 
 This is not part of the essence of Functional Programming, but is nonetheless a very useful technique to clean up your code. It provides you with a lightweight alternative to creating classes and subclassing. It is actually often used in jQuery and JavaScript in general, so I think it's useful to get used to it in Java as well.
+
+I have discussed this with examples [here](https://github.com/naofumi/struts_blog/wiki/ComplicatedDRY#using-java-lambdas).
