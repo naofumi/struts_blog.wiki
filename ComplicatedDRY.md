@@ -36,6 +36,12 @@ public void goShoppingFriday() {
 }
 ```
 
+```java
+// You do shopping by calling these methods
+goShoppingMonday();
+goShoppingFriday();
+```
+
 ### Multiple Extract Methods
 
 One way to DRY your code is to do multiple Extract Method refactorings. Then your code may look like this.
@@ -74,6 +80,13 @@ private void returnFromTheSupermarket() {
 }
 ```
 
+```java
+// You do shopping by calling these methods
+goShoppingMonday();
+goShoppingFriday();
+```
+
+
 ### Form Template Method refactoring
 
 One way of `goToTheSupermarket()` and `returnFromTheSupermarket()` together is to use the Form Template Method refactoring. Then the code may look like this. 
@@ -110,6 +123,12 @@ class ShoppingDay() {
 
     abstract protected void buyItems();
 }
+```
+
+```java
+// You do shopping by calling these methods
+(new Monday()).goShopping();
+(new Friday()).goShopping();
 ```
 
 ### Using Java Lambdas
@@ -151,6 +170,12 @@ public void goToAndReturnFromTheSupermarket(BuyingFunction buyingFunction) {
     driveHome();
     putStuffIntoTheFridge();
 }
+```
+
+```java
+// You do shopping by calling these methods
+goShoppingMonday();
+goShoppingFriday();
 ```
 
 ## Conclusion
