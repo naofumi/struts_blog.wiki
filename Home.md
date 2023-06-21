@@ -21,3 +21,4 @@ This is where I will just write random thoughts I had while working on this appl
 10. [REST (Representational State Transfer)](REST)
 11. [Sending malicious requests with cURL](SendingMaliciousRequestsWithCurl)
 12. [Functional Programming in Java](FunctionalProgrammingInJava)
+13. [How to Secure Your Website](HowToSecureYourWebsite)
