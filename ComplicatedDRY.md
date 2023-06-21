@@ -68,7 +68,9 @@ private void returnFromTheSupermarket() {
 
 ### Form Template Method refactoring
 
-One way of `goToTheSupermarket()` and `returnFromTheSupermarket()` together is to use the Form Template Method refactoring. Then the code may look like this. Note that we are using inheritance and polymorphism, so we need to create a set of classes for this so the code actually becomes larger and more complicated. This approach would be fine if we were doing a lot of other tasks and we needed the classes anyway. However it is clearly an overkill for a simple DRY refactoring.
+One way of `goToTheSupermarket()` and `returnFromTheSupermarket()` together is to use the Form Template Method refactoring. Then the code may look like this. 
+
+Note that we are using inheritance and polymorphism, so we need to create a set of classes for this so the code actually becomes more complicated. This approach would be fine if we were doing a lot of other tasks and we needed the classes anyway. However it is clearly an overkill for a simple DRY refactoring.
 
 ```java
 class Monday {
