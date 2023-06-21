@@ -78,3 +78,15 @@ The same can often be said of Views. Trying too hard to reduce duplication in th
 DRY (Don't Repeat Yourself) is an important goal. However, it should not be dogma. There are places where it makes a ton of sense, and places where we should intentionally be repetitive.
 
 Code is at its heart, communication between human beings. As such, there are no absolute rules. All that you have are a variety of techniques that you can use to do this more efficiently. Understanding the context, being aware of what information you wish to convey to the reader is the most important thing. All other patterns and rules are merely tools that you use to achieve better transfer of information. DRY is no different. If and when it actually detracts you from this, don't use it.
+
+## Personal Opinion
+
+Although I have never seen this discussed elsewhere, I strongly believe that the Models, Views, and Controllers have different requirements when in comes to DRY.
+
+Models are like the core of the application. They will be read and modified in many different pages. Model code will be exercised many times and in many different ways. Models need to be the most abstract and generalised. Similar to database normalisation which is also a Model-level concern, duplication should be taken seriously and mostly avoided. This is the core. It must be tight. It must be reliable. It must be correct. In my opinion, Models should generally be DRY. The only case where DRY will be accepted, is when you are still exploring the domain and you don't yet have a good idea how you should DRY things up. In these cases, you may want to keep the internals more flexible that you will ultimately need to, and having duplicate code may help you.
+
+As you move towards the Controllers and Views, you are expanding outwards towards the specific requirements that each individual page has. You are creating the interface with humans, which are notoriously illogical. You are entering the realms of marketing, user experience and design -- the fuzzy world. In these layers, you have to be flexible. You have to adapt. You have to have repeat the same message more than once. Here, you have to give yourself more flexibility. You should relax your requirements for DRYness. 
+
+Having said that, consistency is an important principle in design. Designers often start with restricting the number of colours allowed on a page to a mere handful. They strive to present a consistent look and feel by standardising margins and paddings, font sizes, border widths and many other things. DRY helps you to achieve this.
+
+So in my opinion, Models should generally be kept DRY. However, for controllers and views, you have to be more flexible. You have to accommodate duplicate code, while at the same time introducing DRY techniques when it will help you create a consistent user experience.
