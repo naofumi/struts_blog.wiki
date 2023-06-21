@@ -14,9 +14,11 @@ The question is, how do you DRY up your code?
 public void goShoppingMonday() {
     pickUpYourShoppingBag();
     driveToTheSupermarket();
+
     buyFruits();
     buyFish();
     buyIceCream();
+
     driveHome();
     putStuffIntoTheFridge();
 }
@@ -24,9 +26,11 @@ public void goShoppingMonday() {
 public void goShoppingFriday() {
     pickUpYourShoppingBag();
     driveToTheSupermarket();
+
     buyFruits();
     buyMeat();
     buyCake();
+
     driveHome();
     putStuffIntoTheFridge();
 }
@@ -41,17 +45,21 @@ This is certainly an improvement, but we have to remember to always first call `
 ```java
 public void goShoppingMonday() {
     goToTheSupermarket();
+
     buyFruits();
     buyFish();
     buyIceCream();
+
     returnFromTheSupermarket();
 }
 
 public void goShoppingFriday() {
     goToTheSupermarket();
+
     buyFruits();
     buyMeat();
     buyCake();
+
     returnFromTheSupermarket();
 }
 
@@ -93,7 +101,9 @@ class ShoppingDay() {
     public void goShopping() {
         pickUpYourShoppingBag();
         driveToTheSupermarket();
+
         buyItems();
+
         driveHome();
         putStuffIntoTheFridge();
     }
@@ -135,7 +145,9 @@ interface BuyingFunction {
 public void goToAndReturnFromTheSupermarket(BuyingFunction buyingFunction) {
     pickUpYourShoppingBag();
     driveToTheSupermarket();
+
     buyingFunction.run();
+
     driveHome();
     putStuffIntoTheFridge();
 }
