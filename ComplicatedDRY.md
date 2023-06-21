@@ -106,9 +106,9 @@ class ShoppingDay() {
 
 Functional programming provides a more lightweight solution. Normally, you would send in data and objects as arguments to functions. Functional programming tools like Lambdas (also called anonymous functions) allow you to additionally send in functions. In other words, they let you slot in just the code that you want to change.
 
-This is an extremely powerful technique but was not commonly used up until the 2010s. This idea was simply not part of object-oriented programming and was not available in Java nor PHP until about 10 years ago, although some other languages adopted it much earlier. Lambdas in Java were introduced in 2014 with the release of Java 8 and previously you had to use anonymous classes for the same purpose. That's why it is still underused in Java today. 
+This is an extremely powerful technique but was not commonly used up until the 2010s. This idea was simply not part of object-oriented programming and was not available in Java nor PHP until about 10 years ago, although some other languages adopted it much earlier. Lambdas in Java were introduced only in 2014 with the release of Java 8 and previously you had to use anonymous classes for the same purpose. That's why it is still underused in Java today. 
 
-Interesting, JavaScript uses Lambdas very heavily in almost all aspects of coding, so it's a good idea to practice using this. Ruby also uses them a lot. PHP originally did not make heavy use of Lambdas but Laravel does.
+Interesting, JavaScript uses Lambdas very heavily in almost all aspects of coding, so it's a good idea to practice using this. Ruby also uses them a lot. PHP originally did not make heavy use of Lambdas but Laravel does. Whether you will need to use Lambdas or not will heavily depend on how the methods in your framework or library were designed, and in Java's case it won't be an essential part of your toolbox, but it's good to use occasionally.
 
 ```java
 public void goShoppingMonday() {
