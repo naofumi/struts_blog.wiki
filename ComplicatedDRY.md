@@ -94,7 +94,7 @@ One way of `goToTheSupermarket()` and `returnFromTheSupermarket()` together is t
 Note that we are using inheritance and polymorphism, so we need to create a set of classes for this so the code actually becomes more complicated. This approach would be fine if we were doing a lot of other tasks and we needed the classes anyway. However it is clearly an overkill for a simple DRY refactoring.
 
 ```java
-class Monday {
+class Monday extends ShoppingDay {
     protected void buyItems() {
         buyFruits();
         buyFish();
@@ -102,7 +102,7 @@ class Monday {
     }
 }
 
-class Friday {
+class Friday extends ShoppingDay {
     protected void buyItems() {
         buyFruits();
         buyMeat();
@@ -110,7 +110,7 @@ class Friday {
     }
 }
 
-class ShoppingDay() {
+class ShoppingDay {
     public void goShopping() {
         pickUpYourShoppingBag();
         driveToTheSupermarket();
