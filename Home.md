@@ -8,6 +8,7 @@ This is where I will just write random thoughts I had while working on this appl
 2. [Action Structure](ActionStructure)
 2. [Keeping Classes Small](KeepingClassesSmall)
 2. [Services vs Service Layers](ServicesVsServiceLayers)
+2. [Working with Service Layers](WorkingWithServiceLayers)
 3. [The Post/Redirect/Get Pattern in Struts](PostRedirectGetPattern)
 3. [Object Oriented Programming](ObjectOrientedProgramming)
 4. [Don't Repeat Yourself (DRY)](DontRepeatYourself)
