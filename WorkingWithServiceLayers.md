@@ -26,9 +26,10 @@ By using Service objects and holding them inside instance variables, you can use
 
 With encapsulation, most of the data that an object needs to respond to a message reside within the object itself. It is not necessary to send in all the data in as arguments from the outside, since it will already be available to the object. As a result, object-oriented programs tend to have only a few arguments at most. 
 
-On the other hand, without encapsulation, you will need to send in all the data each time. Therefore, your services will typically have functions that require a lot of arguments. This can become very tedious if you need to pass around a lot of arguments to your various services.
+On the other hand, without encapsulation, you will need to send in all the data each time. Therefore, your services will typically have functions that require a lot of arguments. This can become tedious.
 
-## Working with a Service Layer
+## Hiding implementation
 
-One benefit of Services is that they help you to create a lot of small methods and to hide them as private. Also, since they do not depend on state, they can be easier to understand.
+Service objects allow you to hide complex implementation behind a simple public interface. For example, if the logic is complex and you need to create a lot of small functions, you can keep these functions private and hide them from the consumer of the Service.
 
+This allows you to disperse the complexity of a system into many components. Each component can have a small public interface, even if the implementation is complex. Ideally, you could have Services which each have a single responsibility.
