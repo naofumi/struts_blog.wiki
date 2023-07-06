@@ -8,33 +8,35 @@ Although many object-oriented programming thought leaders consider the Anemic Do
 
 ### Stateless or very little state
 
-One of the issues that I have with Services is that they lack a common definition and come in all sorts of varieties. However, there is one common theme that is shared. That is, they mostly do not have any state. If they do have any state, it is generally constant throughout the lifecycle of a single request, and therefore it's behaviour stays constant within that scope. This tells us what Services are, and how we can use them effectively.
+One of the issues that I have with Services is that they lack a common definition and come in all sorts of varieties. However, there is one common theme that is shared. That is, they mostly do not have any state. If they do have any state, it is generally constant throughout the lifecycle of a single request, and therefore it's behaviour stays constant within that scope. This gives us an idea of what Services are, and how we can use them effectively.
 
 ### Procedural
 
-The lack of state means that Services will mainly make use of [Procedural Programming](https://en.wikipedia.org/wiki/Procedural_programming). That is, Services will typically not use object-oriented programming techniques like encapsulation, polymorphism or inheritance. In particular, encapsulation is dependent on an object having both code and data in the same place. Instead, programs will depend upon modules, subroutines, if statements and for/while loops to describe the logic.
+The lack of state means that Services will mainly make use of [Procedural Programming](https://en.wikipedia.org/wiki/Procedural_programming). That is, Services will typically not use object-oriented programming techniques like encapsulation, polymorphism or inheritance. In particular, [encapsulation](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) is dependent on an object having both code and data in the same place, and therefore Services by definition cannot use encapsulation. Instead, Services will depend upon procedural tools like modules, subroutines, if statements and for/while loops to describe the logic.
 
-This can be easier to understand, especially for programmers who are not yet familiar with object-oriented programming. Writing code with just if statements, for/while loops and subroutines is easier to understand.
+The inability to use object-orientation is not necessarily detrimental, especially if you do not have a strong domain model. Procedural programming can be easier to understand, especially for programmers who are not yet familiar with the concepts of object-oriented programming, and how to use it to model business domains. Writing code with just if statements, for/while loops and subroutines is easy to understand since all you have to do is to follow the procedure.
 
-If you are no longer using encapsulation and co-locating your data and logic, one may question why you are using Service "objects" at all. Couldn't you just use static methods on classes? This would allow you to use Services without calling "new" each time, and would allow you to type less characters.
+### Services vs. simple functions
+
+If you are no longer using encapsulation and co-locating your data and logic, you may question why we are using Service "objects" at all. Couldn't you just use static methods on classes? This would allow you to use Services without calling "new" each time, and would allow you to type less characters.
 
 However, there is a good reason to use Service objects.
 
-By using Service objects and holding them inside instance variables, you can use "Dependency Injection". This means that you can swap out the implementation of the Service at runtime, just by changing the object inside that instance variable. It will make your code less coupled, and allow you to write test more easily. These are both very important if you want your code to be maintainable.
+By using Service objects and holding them inside instance variables, you can use "Dependency Injection". This means that you can swap out the implementation of the Service at runtime, just by swapping the object inside that instance variable. It will make your code less coupled, and allow you to write unit tests more easily. These are both very important if you want your code to be maintainable.
 
 ### Large number of arguments
 
 With encapsulation, most of the data that an object needs to respond to a message reside within the object itself. It is not necessary to send in all the data in as arguments from the outside, since it will already be available to the object. As a result, object-oriented programs tend to have only a few arguments at most. 
 
-On the other hand, without encapsulation, you will need to send in all the data each time. Therefore, your services will typically have functions that require a lot of arguments. This can become tedious.
+On the other hand, without encapsulation, you will need to send in all the data each time. Therefore, your services will typically have functions that require a lot of arguments. This can become tedious and difficult to follow.
 
-## What's good about a Service Layer
+## Why would you use a Service Layer
 
 In my opinion, the benefit of a Service Layer typically boils down to the following three things.
 
-### It allows you to reduce the amount of logic in the Controller/Action layer
+### Service Layers allow you to reduce the amount of logic in the Controller/Action layer
 
-Unless you have been very diligent, you will often find your Controllers accumulating a lot of logic. Your action methods may become hundreds of lines long. This is typically a bad situation. You want to move your logic out of the Controllers.
+You will often find your Controllers accumulating a lot of logic. Your action methods may become hundreds of lines long. This is typically a bad situation. You want to move your logic out of the Controllers.
 
 You can reduce controller logic using an object-oriented approach or a procedural approach.
 
