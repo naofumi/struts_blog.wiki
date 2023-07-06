@@ -28,8 +28,45 @@ With encapsulation, most of the data that an object needs to respond to a messag
 
 On the other hand, without encapsulation, you will need to send in all the data each time. Therefore, your services will typically have functions that require a lot of arguments. This can become tedious.
 
-## Hiding implementation
+## What's good about a Service Layer
 
-Service objects allow you to hide complex implementation behind a simple public interface. For example, if the logic is complex and you need to create a lot of small functions, you can keep these functions private and hide them from the consumer of the Service.
+In my opinion, the benefit of a Service Layer typically boils down to the following three things.
 
-This allows you to disperse the complexity of a system into many components. Each component can have a small public interface, even if the implementation is complex. Ideally, you could have Services which each have a single responsibility.
+### It allows you to reduce the amount of logic in the Controller/Action layer
+
+Unless you have been very diligent, you will often find your Controllers accumulating a lot of logic. Your action methods may become hundreds of lines long. This is typically a bad situation. You want to move your logic out of the Controllers.
+
+You can reduce controller logic using an object-oriented approach or a procedural approach.
+
+In the object-oriented approach, you first think about the Domain Model that has the main responsibility for this action. If none currently exist, you may need to create one. You model your logic in terms of the Domain Model and move the majority of your logic to these.
+
+In the Service approach, you do not have to think about modelling in terms of the Domain Model. In fact, you do not have to do any modelling at all. All you do is to extract your logic into a method, passing in any instance variables through the arguments so that the new method itself does not reference any state in the Controller, and then move that method to a Service class. Since this is a much simpler approach, in my experience, many developers tend to use the Service approach.
+
+### It allows you to do Unit testing more easily
+
+For example, if you had a `isLogin()` function in the Controller, this would typically directly access the session and retrieve information related to the logged-in user. If you wanted to test this in the Controller, you would need to figure out a way to manipulate the session inside the test harness. Depending on your framework and how testing is supported, this can be difficult.
+
+On the other hand, if you had a `isLogin()` function in a Service, and you passed in the relevant session value as an argument when calling this from the Controller, then the `isLogin()` function becomes easier to test. You just call this function inside the test harness with any arguments that you wish. You do not have to manipulate the session anymore.
+
+Therefore, if you have complex logic in the Controller, extract it into a Service object (or any object for that matter), and unit test the logic there. Testing the complex logic when the code lives inside the Controller will be tedious at best.
+
+### It allows you to share code between unrelated Controllers
+
+In Java, multiple inheritance is not allowed and mechanisms like mix-ins are also not available. To share code between two different classes that do not have a common ancestor in the class hierarchy, you will typically use composition. Services are a way to implement composition.
+
+## Working with apps with a Service Layer
+
+### Use Dependency Injection
+
+The main benefit of Services is that you can easily write Unit Tests. There are two aspects to this.
+
+1. Unit testing of Services is simpler than unit testing of Controllers/Actions. This is because Service are typically designed with very few dependencies, whereas Controllers/Actions have to manage receiving HTTP requests, getting data from the database (either directly or indirectly), managing state (authorisation, cookies) and tend to have a lot.
+2. By removing business logic from the Controllers/Actions and stuffing them into the Service layer, it becomes easier to unit test the Controller/Actions.
+
+To benefit from this, it is essential that the dependencies are managed using Dependency Injection. Unfortunately, many developers who use Services
+
+### Small Services based on functionality
+
+To allow Services to share code, each Service should have a clearly defined function, and should generally focus on that function only. For example, having a service that provides authentication features is good. A service that provides logging features is good. A service that provides persistence for a certain model is good. You can look these up and reuse them in multiple Controllers.
+
+On the other hand, a Service Layer where each Controller has its own distinct Service will discourage code reuse. Any code written in one Service, almost by definition, will not be shared with other Services, since code will be intended to be used by its associated Controller only.
